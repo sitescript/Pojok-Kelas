@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // This unfinished, separate folder is not part of the root Next.js app.
+    "main/**",
   ]),
 ]);
 

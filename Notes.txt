@@ -1,0 +1,9 @@
+1. Component/dashboard/dashboard.jsx
+   a. Masih Static
+   b. link hrefnya masih kosong buat bagian lihat kas
+   c. svg masih kosong
+
+2. all
+   a. semua bagian belum punya sistem masih static, ntar di atur di pojok-kelas/app/page.js
+   b. sidebar belum jadi
+   c. link kosong semua

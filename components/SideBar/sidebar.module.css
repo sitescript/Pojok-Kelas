@@ -1,0 +1,378 @@
+.dashboardLayout {
+  --sidebar-width: 248px;
+  min-height: 100vh;
+}
+
+.dashboardContent {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: var(--sidebar-width);
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 28px 19px 18px;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  transition: transform 200ms ease;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.brandMark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--green);
+  border-radius: 11px;
+}
+
+.brandMark svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -1.1px;
+}
+
+.brandName > span {
+  color: var(--green);
+}
+
+.brandName > i {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.sectionLabel {
+  margin: 40px 0 11px 5px;
+  color: #929c94;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+
+.classCard {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f7f9f7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.classAvatar {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  background: #e8eee9;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.classCopy,
+.profileCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.classCopy strong,
+.profileCopy strong {
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.classCopy small,
+.profileCopy small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.classCard > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  stroke: #8b968e;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.menuLabel {
+  margin-top: 32px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navItem {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 11px;
+  color: #647168;
+  border-radius: 9px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.navItem:hover {
+  color: var(--green);
+  background: #f6f8f6;
+}
+
+.navItemActive {
+  color: var(--green);
+  background: var(--green-soft);
+  font-weight: 650;
+}
+
+.navItemActive:hover {
+  background: #e2eee5;
+}
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.sidebarBottom {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.helpCard {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 10px;
+  color: #65736a;
+  background: #f7f9f7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.helpIcon {
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 8px;
+}
+
+.helpIcon svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.helpCard strong,
+.helpCard small {
+  display: block;
+}
+
+.helpCard strong {
+  color: var(--foreground);
+  font-size: 11px;
+}
+
+.helpCard small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.profile {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.profileAvatar {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  background: #e7efe8;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profileMore {
+  color: #88938b;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.mobileToggle {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+
+.brand:focus-visible,
+.navItem:focus-visible,
+.mobileToggle:focus-visible,
+.scrim:focus-visible {
+  outline: 3px solid rgba(39, 99, 75, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .dashboardLayout {
+    --sidebar-width: min(260px, calc(100vw - 72px));
+  }
+
+  .dashboardContent {
+    margin-left: 0;
+    padding-top: 56px;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .mobileToggle {
+    position: fixed;
+    z-index: 32;
+    top: 12px;
+    left: 16px;
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(37, 59, 43, 0.08);
+    cursor: pointer;
+    transition: transform 200ms ease;
+  }
+
+  .mobileToggleOpen {
+    transform: translateX(var(--sidebar-width));
+  }
+
+  .mobileToggleOpen span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .mobileToggleOpen span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobileToggleOpen span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .mobileToggle span {
+    width: 16px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 2px;
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+
+  .scrim {
+    position: fixed;
+    z-index: 29;
+    inset: 0;
+    display: block;
+    background: rgba(31, 48, 39, 0.28);
+    border: 0;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .navItem,
+  .mobileToggle,
+  .mobileToggle span {
+    transition: none;
+  }
+}

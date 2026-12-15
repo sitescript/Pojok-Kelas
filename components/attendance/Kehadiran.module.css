@@ -1,0 +1,326 @@
+.attendancePage {
+    --ink: #1f3027;
+    --muted: #79867d;
+    --line: #e8ede8;
+    min-height: 100vh;
+    color: var(--ink);
+    background: #f6f8f5;
+}
+
+.header {
+    min-height: 126px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 39px 42px 27px;
+    background: transparent;
+}
+
+.category {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #849188;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.category::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    background: #b98537;
+    border-radius: 50%;
+}
+
+.judul {
+    margin: 10px 0 6px;
+    color: #23372b;
+    font-size: clamp(25px, 2.8vw, 32px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -1.4px;
+}
+
+.para {
+    margin: 0;
+    color: #849087;
+    font-size: 13px;
+}
+
+.tanggalInput {
+    width: auto;
+    height: 35px;
+    padding: 0 11px;
+    color: #5e6e62;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 11px;
+    outline: none;
+}
+
+.tanggalInput:focus {
+    border-color: #27634b;
+    box-shadow: 0 0 0 3px rgba(39, 99, 75, 0.1);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 42px 24px;
+}
+
+.dataRingkas {
+    min-height: 84px;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(37, 59, 43, 0.025);
+}
+
+.summaryIcon {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #27634b;
+    background: #e8f2eb;
+    border-radius: 10px;
+}
+
+.summaryIcon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.summaryContent {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    grid-column: 2;
+    align-items: center;
+    padding-left: 0;
+}
+
+.summaryLabel,
+.attendanceCount {
+    margin: 0;
+    color: #87938a;
+    font-size: 10px;
+}
+
+.summaryLabel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.studentCount {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 2px 0 0;
+    color: #27392e;
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 650;
+}
+
+.studentCount span {
+    font-size: 20px;
+}
+
+.progressLabel {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #87938a;
+    font-size: 10px;
+}
+
+.progressLabel p {
+    margin: 0;
+}
+
+.progressLabel span {
+    color: #27634b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.progressTrack {
+    grid-column: 2;
+    grid-row: 2;
+    height: 7px;
+    margin: 8px 0 0;
+    overflow: hidden;
+    background: #edf2ee;
+    border-radius: 99px;
+}
+
+.progressFill {
+    width: 0;
+    height: 100%;
+    background: #27634b;
+    border-radius: inherit;
+}
+
+.attendanceCount {
+    display: none;
+}
+
+.dataUrai {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+}
+
+.statusCard {
+    min-height: 84px;
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 10px 9px;
+    padding: 13px 15px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(37, 59, 43, 0.025);
+}
+
+.statusCard::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.statusCard > p:first-child {
+    margin: 0;
+    color: #89958c;
+    font-size: 10px;
+}
+
+.statusCard > p:last-child {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin: 0;
+    color: #2d4134;
+    font-size: 9px;
+}
+
+.statusCard > p:last-child span {
+    display: block;
+    margin: 0 0 2px;
+    color: #2d4134;
+    font-size: 19px;
+    line-height: 1.1;
+    font-weight: 650;
+}
+
+.hadir::before {
+    background: #27634b;
+}
+
+.terlambat::before {
+    background: #b98537;
+}
+
+.izin::before {
+    background: #829087;
+}
+
+.sakit::before {
+    background: #b3beb5;
+}
+
+.alpa::before {
+    background: #a1aca3;
+}
+
+@media (max-width: 850px) {
+    .main {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .header {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .dataRingkas {
+        grid-template-columns: 1fr 1.2fr;
+    }
+
+    .dataUrai {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .header {
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 28px 16px 20px;
+    }
+
+    .tanggalInput {
+        width: 100%;
+    }
+
+    .main {
+        gap: 13px;
+        padding: 0 16px 20px;
+    }
+
+    .dataRingkas {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 15px;
+    }
+
+    .summaryIcon {
+        position: static;
+    }
+
+    .summaryContent {
+        grid-column: auto;
+        padding-left: 0;
+    }
+
+    .dataUrai {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .statusCard {
+        min-height: 68px;
+        padding: 10px;
+    }
+}
