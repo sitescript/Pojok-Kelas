@@ -1,0 +1,198 @@
+"use client";
+
+import { createContext, useContext, useSyncExternalStore } from "react";
+
+const STORAGE_KEY = "pojok-kelas-data-v1";
+const attendanceStatuses = [
+  "Belum dicatat",
+  "Hadir",
+  "Terlambat",
+  "Izin",
+  "Sakit",
+  "Alpa",
+];
+const emptyData = {
+  students: [],
+  dues: [],
+  transactions: [],
+  storageError: "",
+};
+const ClassDataContext = createContext(null);
+
+function isValidData(value) {
+  return (
+    value &&
+    typeof value === "object" &&
+    Array.isArray(value.students) &&
+    value.students.every(
+      (student) =>
+        student &&
+        typeof student.id === "string" &&
+        typeof student.name === "string" &&
+        attendanceStatuses.includes(student.attendanceStatus),
+    ) &&
+    Array.isArray(value.dues) &&
+    value.dues.every(
+      (record) =>
+        record &&
+        typeof record.studentId === "string" &&
+        typeof record.paid === "boolean" &&
+        Number.isSafeInteger(record.amount) &&
+        record.amount >= 0 &&
+        typeof record.note === "string",
+    ) &&
+    Array.isArray(value.transactions) &&
+    value.transactions.every(
+      (transaction) =>
+        transaction &&
+        typeof transaction.id === "string" &&
+        typeof transaction.description === "string" &&
+        typeof transaction.category === "string" &&
+        ["Masuk", "Keluar"].includes(transaction.flow) &&
+        Number.isSafeInteger(transaction.amount) &&
+        transaction.amount > 0 &&
+        typeof transaction.date === "string",
+    )
+  );
+}
+
+function readStoredData() {
+  if (typeof window === "undefined") return emptyData;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return emptyData;
+    const parsed = JSON.parse(saved);
+    if (!isValidData(parsed)) {
+      throw new Error("Format data kelas tidak valid.");
+    }
+    return { ...parsed, storageError: "" };
+  } catch (error) {
+    return {
+      ...emptyData,
+      storageError: `Data kelas tidak dapat dibaca: ${error.message || "penyimpanan browser bermasalah."}`,
+    };
+  }
+}
+
+let snapshot = readStoredData();
+const listeners = new Set();
+
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot() {
+  return snapshot;
+}
+
+function getServerSnapshot() {
+  return emptyData;
+}
+
+function updateData(updater) {
+  const { storageError: _previousError, ...currentData } = snapshot;
+  const nextData = updater(currentData);
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
+    snapshot = { ...nextData, storageError: "" };
+  } catch (error) {
+    snapshot = {
+      ...nextData,
+      storageError: `Data kelas gagal disimpan: ${error.message || "penyimpanan browser bermasalah."}`,
+    };
+  }
+  notify();
+}
+
+const actions = {
+  addStudent(name) {
+    const studentId = globalThis.crypto.randomUUID();
+    updateData((current) => ({
+      ...current,
+      students: [
+        ...current.students,
+        { id: studentId, name, attendanceStatus: "Belum dicatat" },
+      ],
+      dues: [
+        ...current.dues,
+        { studentId, paid: false, amount: 5000, note: "" },
+      ],
+    }));
+  },
+  removeStudent(studentId) {
+    updateData((current) => ({
+      ...current,
+      students: current.students.filter((student) => student.id !== studentId),
+      dues: current.dues.filter((record) => record.studentId !== studentId),
+    }));
+  },
+  updateAttendance(studentId, attendanceStatus) {
+    updateData((current) => ({
+      ...current,
+      students: current.students.map((student) =>
+        student.id === studentId
+          ? { ...student, attendanceStatus }
+          : student,
+      ),
+    }));
+  },
+  updateDues(record) {
+    updateData((current) => ({
+      ...current,
+      dues: current.dues.some((item) => item.studentId === record.studentId)
+        ? current.dues.map((item) =>
+            item.studentId === record.studentId ? record : item,
+          )
+        : [...current.dues, record],
+    }));
+  },
+  addTransaction(transaction) {
+    updateData((current) => ({
+      ...current,
+      transactions: [transaction, ...current.transactions],
+    }));
+  },
+};
+
+export function ClassDataProvider({ children }) {
+  const data = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+
+  return (
+    <ClassDataContext.Provider value={{ ...data, ...actions }}>
+      {data.storageError && (
+        <p
+          role="alert"
+          style={{
+            margin: 0,
+            padding: "10px 24px",
+            color: "#8b3024",
+            background: "#fff0ed",
+            fontSize: 12,
+          }}
+        >
+          {data.storageError}
+        </p>
+      )}
+      {children}
+    </ClassDataContext.Provider>
+  );
+}
+
+export function useClassData() {
+  const value = useContext(ClassDataContext);
+  if (!value) {
+    throw new Error("useClassData harus digunakan di dalam ClassDataProvider.");
+  }
+  return value;
+}
+
+export { attendanceStatuses };

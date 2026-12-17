@@ -1,6 +1,18 @@
+"use client";
+
+import { useClassData, attendanceStatuses } from "../function/ClassDataProvider";
 import styles from "./Kehadiran.module.css";
 
 export default function Kehadiran() {
+    const { students, updateAttendance } = useClassData();
+    const countStatus = (status) =>
+        students.filter((student) => student.attendanceStatus === status).length;
+    const presentCount = countStatus("Hadir");
+    const attendanceRate = students.length
+        ? Math.round((presentCount / students.length) * 100)
+        : 0;
+    const recordedCount = students.length - countStatus("Belum dicatat");
+
     return (
         <div className={styles.attendancePage}>
             <header className={styles.header}>
@@ -25,48 +37,73 @@ export default function Kehadiran() {
                     </div>
                     <div className={styles.summaryContent}>
                         <p className={styles.summaryLabel}>Jumlah murid</p>
-                        <p className={styles.studentCount}><span>0</span> Murid</p>
+                        <p className={styles.studentCount}><span>{students.length}</span> Murid</p>
                         <div className={styles.progressLabel}>
                             <p>Kehadiran Tercatat</p>
-                            <span>0%</span>
+                            <span>{attendanceRate}%</span>
                         </div>
-                        <div className={styles.progressTrack} aria-label="Persentase kehadiran: 0%">
-                            <div className={styles.progressFill} />
+                        <div className={styles.progressTrack} role="progressbar" aria-label="Persentase kehadiran" aria-valuemin={0} aria-valuemax={100} aria-valuenow={attendanceRate}>
+                            <div className={styles.progressFill} style={{ width: `${attendanceRate}%` }} />
                         </div>
-                        <p className={styles.attendanceCount}>0 dari 0 murid hadir</p>
+                        <p className={styles.attendanceCount}>{recordedCount} dari {students.length} murid sudah dicatat</p>
                     </div>
                 </div>
                 <div className={styles.dataUrai}>
                     <div className={`${styles.statusCard} ${styles.hadir}`}>
                         <p>Hadir</p>
-                        <p className={styles.jumlahHadir}><span>0</span> murid</p>
+                        <p className={styles.jumlahHadir}><span>{countStatus("Hadir")}</span> murid</p>
                     </div>
                     <div className={`${styles.statusCard} ${styles.terlambat}`}>
                         <p>Terlambat</p>
-                        <p className={styles.jumlahTerlambat}><span>0</span> murid</p>
+                        <p className={styles.jumlahTerlambat}><span>{countStatus("Terlambat")}</span> murid</p>
                     </div>
                     <div className={`${styles.statusCard} ${styles.izin}`}>
                         <p>Izin</p>
-                        <p className={styles.jumlahIzin}><span>0</span> murid</p>
+                        <p className={styles.jumlahIzin}><span>{countStatus("Izin")}</span> murid</p>
                     </div>
                     <div className={`${styles.statusCard} ${styles.sakit}`}>
                         <p>Sakit</p>
-                        <p className={styles.jumlahSakit}><span>0</span> murid</p>
+                        <p className={styles.jumlahSakit}><span>{countStatus("Sakit")}</span> murid</p>
                     </div>
                     <div className={`${styles.statusCard} ${styles.alpa}`}>
                         <p>Alpa</p>
-                        <p className={styles.jumlahAlpa}><span>0</span> murid</p>
+                        <p className={styles.jumlahAlpa}><span>{countStatus("Alpa")}</span> murid</p>
                     </div>
                 </div>
-                <div className={`${styles.card-big-murid}`}>
-                    <h2 className={styles.headerKehadiran}>Daftar murid</h2>
+                <section className={styles.cardBigMurid} aria-labelledby="attendance-list-title">
+                    <h2 id="attendance-list-title" className={styles.headerKehadiran}>Daftar murid</h2>
                     <p className={styles.ParaKehadiran}>Ubah Status di sini atau kelola data murid dari Ringkasan</p>
-                    <div className={styles.tabel-murid}>
-                        <svg></svg>
-                        <h3>Belum ada data murid</h3>
-                        <p>Tambahkan data murid di ringkasan untuk mulai mencatat kehadiran</p>
-                    </div>
-                </div>
+                    {students.length ? (
+                        <div className={styles.studentTableWrap}>
+                            <table className={styles.studentTable}>
+                                <thead>
+                                    <tr><th scope="col">MURID</th><th scope="col">STATUS KEHADIRAN</th></tr>
+                                </thead>
+                                <tbody>
+                                    {students.map((student) => (
+                                        <tr key={student.id}>
+                                            <td>{student.name}</td>
+                                            <td>
+                                                <select
+                                                    value={student.attendanceStatus}
+                                                    aria-label={`Status kehadiran ${student.name}`}
+                                                    onChange={(event) => updateAttendance(student.id, event.target.value)}
+                                                >
+                                                    {attendanceStatuses.map((status) => <option key={status}>{status}</option>)}
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    ) : (
+                        <div className={styles.tabelMurid}>
+                            <h3>Belum ada data murid</h3>
+                            <p>Tambahkan data murid di Ringkasan untuk mulai mencatat kehadiran.</p>
+                        </div>
+                    )}
+                </section>
             </main>
         </div>
     );
