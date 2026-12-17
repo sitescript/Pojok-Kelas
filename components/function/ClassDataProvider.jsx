@@ -11,65 +11,105 @@ const attendanceStatuses = [
   "Sakit",
   "Alpa",
 ];
+
 const emptyData = {
   students: [],
   dues: [],
   transactions: [],
+  officers: [],
   storageError: "",
 };
+
 const ClassDataContext = createContext(null);
+const transactionFlows = ["Masuk", "Keluar"];
+
+function isValidStudent(student) {
+  return (
+    student &&
+    typeof student.id === "string" &&
+    typeof student.name === "string" &&
+    attendanceStatuses.includes(student.attendanceStatus)
+  );
+}
+
+function isValidDuesRecord(record) {
+  return (
+    record &&
+    typeof record.studentId === "string" &&
+    typeof record.paid === "boolean" &&
+    Number.isSafeInteger(record.amount) &&
+    record.amount >= 0 &&
+    typeof record.note === "string"
+  );
+}
+
+function isValidTransaction(transaction) {
+  return (
+    transaction &&
+    typeof transaction.id === "string" &&
+    typeof transaction.description === "string" &&
+    typeof transaction.category === "string" &&
+    transactionFlows.includes(transaction.flow) &&
+    Number.isSafeInteger(transaction.amount) &&
+    transaction.amount > 0 &&
+    typeof transaction.date === "string"
+  );
+}
+
+function isValidOfficer(officer) {
+  return (
+    officer &&
+    typeof officer.id === "string" &&
+    typeof officer.role === "string" &&
+    typeof officer.name === "string" &&
+    ["inti", "bidang"].includes(officer.group)
+  );
+}
 
 function isValidData(value) {
   return (
     value &&
     typeof value === "object" &&
     Array.isArray(value.students) &&
-    value.students.every(
-      (student) =>
-        student &&
-        typeof student.id === "string" &&
-        typeof student.name === "string" &&
-        attendanceStatuses.includes(student.attendanceStatus),
-    ) &&
+    value.students.every(isValidStudent) &&
     Array.isArray(value.dues) &&
-    value.dues.every(
-      (record) =>
-        record &&
-        typeof record.studentId === "string" &&
-        typeof record.paid === "boolean" &&
-        Number.isSafeInteger(record.amount) &&
-        record.amount >= 0 &&
-        typeof record.note === "string",
-    ) &&
+    value.dues.every(isValidDuesRecord) &&
     Array.isArray(value.transactions) &&
-    value.transactions.every(
-      (transaction) =>
-        transaction &&
-        typeof transaction.id === "string" &&
-        typeof transaction.description === "string" &&
-        typeof transaction.category === "string" &&
-        ["Masuk", "Keluar"].includes(transaction.flow) &&
-        Number.isSafeInteger(transaction.amount) &&
-        transaction.amount > 0 &&
-        typeof transaction.date === "string",
-    )
+    value.transactions.every(isValidTransaction) &&
+    (value.officers === undefined ||
+      (Array.isArray(value.officers) && value.officers.every(isValidOfficer)))
   );
 }
 
+function getErrorMessage(error) {
+  return error instanceof Error ? error.message : "penyimpanan browser bermasalah.";
+}
+
 function readStoredData() {
-  if (typeof window === "undefined") return emptyData;
+  if (typeof window === "undefined") {
+    return emptyData;
+  }
+
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (!saved) return emptyData;
+    if (!saved) {
+      return emptyData;
+    }
+
     const parsed = JSON.parse(saved);
     if (!isValidData(parsed)) {
       throw new Error("Format data kelas tidak valid.");
     }
-    return { ...parsed, storageError: "" };
+    return {
+      ...emptyData,
+      ...parsed,
+      officers: parsed.officers ?? [],
+      storageError: "",
+    };
   } catch (error) {
     return {
       ...emptyData,
-      storageError: `Data kelas tidak dapat dibaca: ${error.message || "penyimpanan browser bermasalah."}`,
+      storageError: `Data kelas tidak dapat dibaca: ${getErrorMessage(error)}`,
     };
   }
 }
@@ -95,17 +135,24 @@ function getServerSnapshot() {
 }
 
 function updateData(updater) {
-  const { storageError: _previousError, ...currentData } = snapshot;
+  const currentData = {
+    students: snapshot.students,
+    dues: snapshot.dues,
+    transactions: snapshot.transactions,
+    officers: snapshot.officers,
+  };
   const nextData = updater(currentData);
+
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
     snapshot = { ...nextData, storageError: "" };
   } catch (error) {
     snapshot = {
       ...nextData,
-      storageError: `Data kelas gagal disimpan: ${error.message || "penyimpanan browser bermasalah."}`,
+      storageError: `Data kelas gagal disimpan: ${getErrorMessage(error)}`,
     };
   }
+
   notify();
 }
 
@@ -124,6 +171,7 @@ const actions = {
       ],
     }));
   },
+
   removeStudent(studentId) {
     updateData((current) => ({
       ...current,
@@ -131,6 +179,7 @@ const actions = {
       dues: current.dues.filter((record) => record.studentId !== studentId),
     }));
   },
+
   updateAttendance(studentId, attendanceStatus) {
     updateData((current) => ({
       ...current,
@@ -141,6 +190,7 @@ const actions = {
       ),
     }));
   },
+
   updateDues(record) {
     updateData((current) => ({
       ...current,
@@ -151,20 +201,44 @@ const actions = {
         : [...current.dues, record],
     }));
   },
+
   addTransaction(transaction) {
     updateData((current) => ({
       ...current,
       transactions: [transaction, ...current.transactions],
     }));
   },
+
+  addOfficer(role, name, group) {
+    updateData((current) => ({
+      ...current,
+      officers: [
+        ...current.officers,
+        { id: globalThis.crypto.randomUUID(), role, name, group },
+      ],
+    }));
+  },
+
+  updateOfficer(id, name) {
+    updateData((current) => ({
+      ...current,
+      officers: current.officers.map((officer) =>
+        officer.id === id ? { ...officer, name } : officer,
+      ),
+    }));
+  },
+
+  removeOfficer(id) {
+    updateData((current) => ({
+      ...current,
+      officers: current.officers.filter((officer) => officer.id !== id),
+    }));
+  },
+
 };
 
 export function ClassDataProvider({ children }) {
-  const data = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
+  const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
     <ClassDataContext.Provider value={{ ...data, ...actions }}>
