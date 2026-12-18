@@ -1,5 +1,6 @@
 "use client";
 
+// Ringkasan dashboard membaca data murid, kehadiran, iuran, dan transaksi bersama.
 import Link from "next/link";
 import { useState } from "react";
 import { useClassData } from "../function/ClassDataProvider";
@@ -24,6 +25,7 @@ export default function Dashboard() {
   const [formError, setFormError] = useState("");
   const [showForm, setShowForm] = useState(false);
 
+  // Pencarian dan perhitungan statistik ringkasan diturunkan dari data bersama.
   const matchingStudents = students.filter((student) =>
     student.name.toLocaleLowerCase("id").includes(query.toLocaleLowerCase("id")),
   );
@@ -39,6 +41,8 @@ export default function Dashboard() {
       record.paid &&
       students.some((student) => student.id === record.studentId),
   );
+
+
   const cashBalance =
     paidDues.reduce((sum, record) => sum + record.amount, 0) +
     transactions.reduce(
@@ -49,6 +53,7 @@ export default function Dashboard() {
           : -transaction.amount),
       0,
     );
+
 
   function submitStudent(event) {
     event.preventDefault();
@@ -73,6 +78,7 @@ export default function Dashboard() {
     setShowForm(false);
   }
 
+
   function deleteStudent(student) {
     if (
       window.confirm(
@@ -83,18 +89,22 @@ export default function Dashboard() {
     }
   }
 
+
   return (
     <>
       <header className="dashboard-header">
         <p className="Tanggal" id="tanggal">
           ADMINISTRASI KELAS
         </p>
+
         <h1 className="Sapaan" id="sapaan">
           Ringkasan kelas.
         </h1>
+
         <p className="Para-header" id="para_header">
           Pantau kehadiran, uang kas, dan data murid kelasmu.
         </p>
+        
       </header>
       <main className="dashboard-main">
         <div className="data-container">

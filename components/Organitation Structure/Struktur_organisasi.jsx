@@ -1,5 +1,6 @@
 "use client";
 
+// Halaman struktur organisasi mengelompokkan pengurus inti dan bidang pendukung.
 import { useState } from "react";
 import { useClassData } from "../function/ClassDataProvider";
 import styles from "./Struktur_organisasi.module.css";
@@ -14,6 +15,7 @@ export default function Organisasi() {
   const coreOfficers = officers.filter((officer) => officer.group === "inti");
   const teamOfficers = officers.filter((officer) => officer.group === "bidang");
 
+  // Validasi input sebelum jabatan baru disimpan ke data bersama.
   function submitOfficer(event) {
     event.preventDefault();
     const cleanRole = role.trim();

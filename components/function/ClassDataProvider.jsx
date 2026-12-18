@@ -1,7 +1,9 @@
 "use client";
 
+// React context ini menyimpan data kelas yang dipakai lintas halaman.
 import { createContext, useContext, useSyncExternalStore } from "react";
 
+// Semua data disimpan sebagai satu objek di localStorage browser.
 const STORAGE_KEY = "pojok-kelas-data-v1";
 const attendanceStatuses = [
   "Belum dicatat",
@@ -23,6 +25,7 @@ const emptyData = {
 const ClassDataContext = createContext(null);
 const transactionFlows = ["Masuk", "Keluar"];
 
+// Validator memastikan struktur data yang dimuat dari browser masih valid.
 function isValidStudent(student) {
   return (
     student &&
@@ -85,6 +88,7 @@ function getErrorMessage(error) {
   return error instanceof Error ? error.message : "penyimpanan browser bermasalah.";
 }
 
+// Membaca dan memvalidasi data lokal saat aplikasi dijalankan.
 function readStoredData() {
   if (typeof window === "undefined") {
     return emptyData;
@@ -117,6 +121,7 @@ function readStoredData() {
 let snapshot = readStoredData();
 const listeners = new Set();
 
+// Toko data sederhana untuk memberi tahu seluruh komponen jika data berubah.
 function notify() {
   listeners.forEach((listener) => listener());
 }
@@ -156,6 +161,7 @@ function updateData(updater) {
   notify();
 }
 
+// Kumpulan aksi untuk mengubah murid, kehadiran, iuran, transaksi, dan pengurus.
 const actions = {
   addStudent(name) {
     const studentId = globalThis.crypto.randomUUID();

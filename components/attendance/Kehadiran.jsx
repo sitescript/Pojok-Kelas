@@ -1,10 +1,12 @@
 "use client";
 
+// Halaman ini mengelola status kehadiran murid dan ringkasan persentasenya.
 import { useClassData, attendanceStatuses } from "../function/ClassDataProvider";
 import styles from "./Kehadiran.module.css";
 
 export default function Kehadiran() {
     const { students, updateAttendance } = useClassData();
+    // Menghitung jumlah siswa untuk setiap status kehadiran.
     const countStatus = (status) =>
         students.filter((student) => student.attendanceStatus === status).length;
     const presentCount = countStatus("Hadir");

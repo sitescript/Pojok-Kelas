@@ -1,5 +1,6 @@
 "use client";
 
+// Modul keuangan mengelola iuran murid dan riwayat transaksi kas kelas.
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useClassData } from "../function/ClassDataProvider";
@@ -29,6 +30,7 @@ export default function Finance() {
   const [amount, setAmount] = useState("");
   const [formError, setFormError] = useState("");
 
+  // Menyiapkan catatan iuran default bagi murid yang belum memiliki catatan.
   const recordFor = (studentId) =>
     dues.find((record) => record.studentId === studentId) ?? {
       studentId,
@@ -53,6 +55,7 @@ export default function Finance() {
   const paidCount = paidRecords.length;
   const unpaidCount = Math.max(0, students.length - paidCount);
   const totals = useMemo(() => {
+    // Pemasukan gabungan berasal dari iuran lunas dan transaksi masuk.
     const income =
       duesIncome +
       transactions

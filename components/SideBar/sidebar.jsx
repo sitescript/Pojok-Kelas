@@ -1,5 +1,6 @@
 "use client";
 
+// Komponen navigasi mendukung menu desktop dan menu responsif mobile.
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +19,7 @@ const navigation = [
   },
 ];
 
+// Ikon SVG dipilih berdasarkan nama menu yang aktif.
 function NavigationIcon({ name }) {
   const paths = {
     dashboard: (
@@ -84,6 +86,7 @@ export default function Sidebar() {
 
   return (
     <>
+      {/* Tombol dan lapisan gelap untuk membuka/menutup menu pada layar kecil. */}
       <button
         className={`${styles.mobileToggle} ${menuOpen ? styles.mobileToggleOpen : ""}`}
         type="button"
@@ -111,6 +114,7 @@ export default function Sidebar() {
         className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ""}`}
         aria-label="Navigasi ruang kelas"
       >
+        {/* Identitas kelas dan informasi profil ditampilkan di bagian atas sidebar. */}
         <Link
           className={styles.brand}
           href="/dashboard"
@@ -141,6 +145,7 @@ export default function Sidebar() {
         </div>
 
         <p className={`${styles.sectionLabel} ${styles.menuLabel}`}>MENU UTAMA</p>
+        {/* Menandai menu aktif berdasarkan URL halaman saat ini. */}
         <nav className={styles.navigation} aria-label="Menu utama">
           {navigation.map((item) => {
             const active =
