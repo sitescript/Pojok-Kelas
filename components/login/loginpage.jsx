@@ -1,5 +1,6 @@
 "use client";
 
+// Komponen login menggunakan penyimpanan state untuk tombol lihat kata sandi.
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,6 +12,7 @@ export default function LoginPage() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    // Login otentikasi belum tersedia; saat ini kirim pengguna ke dashboard.
     window.alert("Sistem login belum tersedia. Anda tetap akan masuk ke dashboard.");
     router.push("/dashboard");
   }

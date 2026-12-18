@@ -1,6 +1,6 @@
 .page {
   width: min(100% - 48px, 1156px);
-  min-height: calc(100vh - 32px);
+  min-height: 100vh;
   margin: 0 auto;
   padding: 48px 0 32px;
 }
@@ -32,51 +32,212 @@
   font-size: 13px;
 }
 
+.addForm,
 .emptyState {
-  display: flex;
-  min-height: 290px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 20px;
-  text-align: center;
   background: #fff;
-  border: 1px dashed #dfe8e1;
+  border: 1px solid #e8ede8;
   border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(37, 59, 43, 0.025);
 }
 
-.emptyIcon {
+.addForm {
   display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  color: #27634b;
-  background: #e8f2eb;
-  border-radius: 13px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
 }
 
-.emptyIcon svg {
-  width: 25px;
-  height: 25px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
+.formHeading {
+  grid-column: 1 / -1;
 }
 
-.emptyState h2 {
-  margin: 17px 0 5px;
+.formHeading h2,
+.groupHeading h2 {
+  margin: 0;
   color: #35483c;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
 }
 
-.emptyState p {
-  max-width: 340px;
+.formHeading p {
   margin: 0;
   color: #849087;
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 10px;
+}
+
+.addForm label {
+  display: grid;
+  gap: 6px;
+  color: #53645a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.addForm input,
+.addForm select,
+.officerInfo input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 9px;
+  color: #35483c;
+  background: #fff;
+  border: 1px solid #e4eae5;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.addForm input:focus,
+.addForm select:focus,
+.officerInfo input:focus {
+  border-color: #7da38a;
+  outline: 3px solid rgba(39, 99, 75, 0.1);
+}
+
+.addButton {
+  min-height: 36px;
+  padding: 0 12px;
+  color: #fff;
+  background: #27634b;
+  border: 1px solid #27634b;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background: #1e503b;
+}
+
+.formError {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a44736;
+  font-size: 10px;
+}
+
+.organizationGroups {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.group {
+  min-width: 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e8ede8;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(37, 59, 43, 0.025);
+}
+
+.groupHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.groupHeading p {
+  margin: 0 0 4px;
+  color: #849188;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.groupHeading > span {
+  color: #748178;
+  font-size: 10px;
+}
+
+.officerList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.officerCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #edf0ed;
+  border-radius: 9px;
+}
+
+.avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #27634b;
+  background: #e8f2eb;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.officerInfo {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.officerInfo strong {
+  overflow: hidden;
+  color: #35483c;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.officerInfo input {
+  min-height: 29px;
+  font-size: 10px;
+}
+
+.deleteButton {
+  min-height: 29px;
+  padding: 0 8px;
+  color: #9b4b3b;
+  background: #fff;
+  border: 1px solid #f0dfda;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background: #fff7f5;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 20px;
+  color: #849087;
+  border-style: dashed;
+  font-size: 11px;
+  text-align: center;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 @media (max-width: 650px) {
@@ -84,4 +245,18 @@
     width: min(100% - 32px, 1156px);
     padding-top: 30px;
   }
+
+  .addForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formHeading,
+  .formError {
+    grid-column: 1;
+  }
+
+  .officerList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
+/* Gaya formulir, daftar pengurus, dan struktur organisasi kelas. */
